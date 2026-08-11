@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — GTU-Verse</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{ background: var(--paper-dim); }
+  .admin-shell{ max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  .admin-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 28px; }
+  .admin-card{ background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 26px; margin-bottom: 20px; }
+  .admin-login{ max-width: 380px; margin: 60px auto; }
+  .admin-login h1{ font-size: 22px; margin-bottom: 6px; }
+  .admin-login p{ color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+  .stat-row{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 20px; }
+  .stat-box{ border:2px solid var(--ink); border-radius: 12px; padding: 16px; background: var(--white); }
+  .stat-box .num{ font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+  .stat-box .lbl{ font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); text-transform: uppercase; }
+  #dashboard{ display: none; }
+  .toolbar{ display:flex; gap:10px; margin-bottom: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-tiles"><span></span><span></span><span></span></span>
+      GTU-Verse <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); font-weight:400; margin-left:4px;">/admin</span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="index.html">← Back to site</a>
+  </div>
+</nav>
+
+<div class="admin-shell">
+
+  <div id="login-view" class="admin-card admin-login">
+    <span class="eyebrow">Internal tool</span>
+    <h1 style="margin-top:10px;">Admin sign in</h1>
+    <p>Restricted to the GTU-Verse core team.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@gtuverse.team" required>
+      </div>
+      <div class="field">
+        <label for="pass">Password</label>
+        <input id="pass" type="password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-red" type="submit" style="width:100%;">Sign in</button>
+    </form>
+  </div>
+
+  <div id="dashboard">
+    <div class="admin-top">
+      <div>
+        <span class="eyebrow">Dashboard</span>
+        <h1 style="font-size:24px; margin-top:8px;">Content &amp; community overview</h1>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign out</button>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">5,214</div><div class="lbl">Telegram members</div></div>
+      <div class="stat-box"><div class="num">12</div><div class="lbl">Announcements this month</div></div>
+      <div class="stat-box"><div class="num">18</div><div class="lbl">Active college reps</div></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="toolbar">
+        <button class="btn btn-sky btn-sm" type="button">+ New announcement</button>
+        <button class="btn btn-ghost btn-sm" type="button">Export list</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Type</th><th>Status</th><th>Posted</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Winter 2025 exam timetable released</td><td><span class="pill pill-sky">Exam</span></td><td>Published</td><td>10 Aug 2026</td></tr>
+          <tr><td>Semester 5 results declared</td><td><span class="pill pill-red">Result</span></td><td>Published</td><td>07 Aug 2026</td></tr>
+          <tr><td>Revised syllabus — CE branch</td><td><span class="pill pill-amber">Syllabus</span></td><td>Draft</td><td>—</td></tr>
+          <tr><td>Activity Point submission window opens</td><td><span class="pill pill-sky">Circular</span></td><td>Scheduled</td><td>15 Aug 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="font-size:16px; margin-bottom:12px;">College Representative applications</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>College</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Requires connection to applications source</td><td>—</td><td><span class="pill">Pending setup</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Placeholder client-side gate only — wire up to a real auth
+  // provider before deploying. Not a security boundary.
+  var loginForm = document.getElementById('login-form');
+  var loginView = document.getElementById('login-view');
+  var dashboard = document.getElementById('dashboard');
+  var logoutBtn = document.getElementById('logout-btn');
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    loginView.style.display = 'none';
+    dashboard.style.display = 'block';
+  });
+  logoutBtn.addEventListener('click', function(){
+    dashboard.style.display = 'none';
+    loginView.style.display = 'block';
+  });
+</script>
+</body>
+</html>
